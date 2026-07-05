@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estetica Aphrodyte | Bellezza e Benessere - Tavernerio (Como)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --primary-dark: #0d0d0d;
+            --accent: #d4a5d4;
+            --accent-dark: #b8829b;
+            --accent-light: #faf7fb;
+            --white: #FFFFFF;
+            --light: #faf9fc;
+            --text: #2a2a2a;
+            --text-muted: #888888;
+            --border: #E8E8E8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 8px rgba(26, 26, 26, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            height: 50px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .header-center {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .call-btn {
+            padding: 0.6rem 1.5rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .call-btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 165, 212, 0.3);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent);
+            transform: scale(1.15);
+        }
+
+        .social-link svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .menu-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #faf7fb 0%, #FFFFFF 100%);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at center, rgba(212, 165, 212, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .hero-text h1 strong {
+            color: var(--accent);
+        }
+
+        .hero-tagline {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(212, 165, 212, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-light);
+            border-color: var(--accent-dark);
+            color: var(--accent-dark);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 400px;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(212, 165, 212, 0.15));
+        }
+
+        /* INFO SECTION */
+        .info {
+            background-color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+        }
+
+        .info-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .info-text h2 strong {
+            color: var(--accent);
+        }
+
+        .info-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .team-box {
+            background-color: var(--accent-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .team-box strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .team-member {
+            padding: 0.75rem 0;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .service-item {
+            background-color: var(--accent-light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .info-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .info-list li {
+            padding: 0.75rem 0;
+            color: var(--text-muted);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text);
+            min-width: 80px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .info-box {
+            background-color: var(--accent-light);
+            padding: 2rem;
+            border-radius: 12px;
+            height: fit-content;
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .info-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .info-box .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* INSTAGRAM BUBBLE */
+        .instagram-bubble {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(212, 165, 212, 0.3);
+            z-index: 50;
+        }
+
+        .instagram-bubble:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 165, 212, 0.5);
+        }
+
+        .instagram-bubble svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--text);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .info-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .header-center {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="https://i.imgur.com/h6rjJwt.png" alt="Estetica Aphrodyte">
+            </a>
+            <div class="header-center">
+                <a href="tel:0314148403" class="call-btn">Chiama Ora</a>
+            </div>
+            <div class="header-right">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/esteticaaphrodyte/" target="_blank" class="social-link" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="16" height="16" rx="4"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <circle cx="16" cy="8" r="1.2" fill="currentColor"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="menu-icon" onclick="this.classList.toggle('active')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-tagline">Health & Beauty</p>
+                <h1><strong>Estetica</strong> Aphrodyte</h1>
+                <p class="hero-subtitle">Benessere e bellezza su misura per te</p>
+                <p>Benvenuto presso Estetica Aphrodyte, il tuo spazio esclusivo dove innovazione, relax e cura dei dettagli si incontrano. Offriamo trattamenti esclusivi per viso e corpo con le migliori tecniche e prodotti del settore. Scopri come possiamo prenderci cura di te con dedizione e professionalità.</p>
+                <div class="cta-buttons">
+                    <a href="tel:0314148403" class="btn btn-primary">Chiama Ora</a>
+                    <a href="https://www.instagram.com/esteticaaphrodyte/" target="_blank" class="btn btn-secondary">Scopri di Più</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.imgur.com/SEIoroC.png" alt="Estetica Aphrodyte">
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section class="info">
+        <div class="info-container">
+            <div class="info-text">
+                <h2>Benvenuto da <strong>Estetica Aphrodyte</strong></h2>
+                <p>Nel nostro centro estetico a Tavernerio, combiniamo competenza, passione e dedizione per offrire servizi beauty di eccellenza. Ogni cliente riceve un'esperienza personalizzata supportata dalle migliori tecnologie e dalle tecniche più innovative del settore.</p>
+                
+                <div class="team-box">
+                    <strong>I Nostri Servizi:</strong>
+                    <div class="team-member">Trattamenti Viso Esclusivi</div>
+                    <div class="team-member">Trattamenti Corpo Innovativi</div>
+                    <div class="team-member">Benessere Completo e Relax</div>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-item">Viso</div>
+                    <div class="service-item">Corpo</div>
+                    <div class="service-item">Innovazione</div>
+                    <div class="service-item">Benessere</div>
+                    <div class="service-item">Relax</div>
+                    <div class="service-item">Dettagli</div>
+                </div>
+
+                <ul class="info-list">
+                    <li><span class="info-label">Indirizzo:</span> Via Provinciale 62/b, Como 22038</li>
+                    <li><span class="info-label">Località:</span> Tavernerio</li>
+                    <li><span class="info-label">Telefono:</span> 031 414 8403</li>
+                    <li><span class="info-label">Contatti:</span> Telefonico • Instagram DM</li>
+                </ul>
+
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1.5rem;">Contattaci per scoprire i nostri esclusivi trattamenti viso e corpo. Presso Estetica Aphrodyte troverai innovazione, relax e cura dei dettagli per una bellezza e un benessere completamente personalizzati.</p>
+                <div class="socials">
+                    <a href="https://www.instagram.com/esteticaaphrodyte/" target="_blank" class="social-icon" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="16" height="16" rx="4"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <circle cx="16" cy="8" r="1.2" fill="currentColor"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="info-box">
+                <h3>Contattaci Subito</h3>
+                <p>Visita il nostro profilo Instagram o contattaci direttamente per scoprire i nostri esclusivi trattamenti e prenotare il tuo appuntamento presso Estetica Aphrodyte.</p>
+                <a href="https://www.instagram.com/esteticaaphrodyte/" target="_blank" class="btn btn-primary">Seguici su Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM BUBBLE -->
+    <a href="https://www.instagram.com/esteticaaphrodyte/" target="_blank" class="instagram-bubble" title="Seguici su Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="white" opacity="0.2"/>
+            <path fill="white" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.646.069 4.85 0 3.204-.012 3.584-.07 4.85-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+        </svg>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Estetica Aphrodyte. Tutti i diritti riservati. | Benessere e Bellezza su Misura - Tavernerio (Como)</p>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        const menuIcon = document.querySelector('.menu-icon');
+        menuIcon.addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+
+        // Smooth scroll per i link
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
